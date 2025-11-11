@@ -18,7 +18,116 @@ The column value will be ignored for repeat sections.
 */
 
 export const Formats: import('../sim/dex-formats').FormatList = [
+	// No Nerfs Formats
+	///////////////////////////////////////////////////////////////////
 
+{
+	section: "Añil Mod",
+},
+{
+	name: "[Gen 9] Añil Mod",
+	desc: "Singles para pkmn Añil",
+	mod: 'phnn',
+	ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Team Preview'],
+	banlist: [],
+	unbanlist: [
+		'Past', 'Future', 'Unobtainable'
+	],
+	onValidateSet(set, format, setHas, teamHas) {
+		return [];
+	},
+	onValidateTeam(team, format) {
+		return [];
+	},
+	onModifyDamage(damage, source, target, move) {
+		// Override Parental Bond damage for PHNN - second hit deals 50% instead of 25%
+		if (move.multihitType === 'parentalbond' && move.hit > 1) {
+			// The base game already applied 0.25, so we need to multiply by 2 to get to 0.5
+			return this.chainModify(2);
+		}
+	},
+		onBegin() {
+		// Enable all mechanics without restrictions
+		for (const side of this.sides) {
+			side.canMegaEvo = true;
+			side.canUltraBurst = true; 
+			side.canDynamax = true;
+			side.canZMove = true;
+			side.canTerastallize = true;
+		}
+		this.add('raw|<div class="broadcast-blue"><strong>Pure Hackmons No Nerfs</strong><br />Every move is legal, every ability is legal, and every Pokemon across all generations can be played at their peak!</div>');
+	},
+},
+{
+	name: "[Gen 9] Añil Mod Dobles",
+	desc: "Dobles Pkmn Añil",
+	mod: 'phnn',
+	gameType: 'doubles',
+	ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Team Preview'],
+	banlist: [],
+	unbanlist: [
+		'Past', 'Future', 'Unobtainable'
+	],
+	onValidateSet(set, format, setHas, teamHas) {
+		return [];
+	},
+	onValidateTeam(team, format) {
+		return [];
+	},
+	onModifyDamage(damage, source, target, move) {
+		// Override Parental Bond damage for PHNN - second hit deals 50% instead of 25%
+		if (move.multihitType === 'parentalbond' && move.hit > 1) {
+			// The base game already applied 0.25, so we need to multiply by 2 to get to 0.5
+			return this.chainModify(2);
+		}
+	},
+		onBegin() {
+		// Enable all mechanics without restrictions
+		for (const side of this.sides) {
+			side.canMegaEvo = true;
+			side.canUltraBurst = true; 
+			side.canDynamax = true;
+			side.canZMove = true;
+			side.canTerastallize = true;
+		}
+		this.add('raw|<div class="broadcast-blue"><strong>Pure Hackmons No Nerfs</strong><br />Every move is legal, every ability is legal, and every Pokemon across all generations can be played at their peak!</div>');
+	},
+},
+{
+	name: "[Gen 9] Añil Triples",
+	desc: "Triples Pkmn Añil",
+	mod: 'phnn',
+	gameType: 'triples',
+	ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Team Preview'],
+	banlist: [],
+	unbanlist: [
+		'Past', 'Future', 'Unobtainable'
+	],
+	onValidateSet(set, format, setHas, teamHas) {
+		return [];
+	},
+	onValidateTeam(team, format) {
+		return [];
+	},
+	onModifyDamage(damage, source, target, move) {
+		// Override Parental Bond damage for PHNN - second hit deals 50% instead of 25%
+		if (move.multihitType === 'parentalbond' && move.hit > 1) {
+			// The base game already applied 0.25, so we need to multiply by 2 to get to 0.5
+			return this.chainModify(2);
+		}
+	},
+		onBegin() {
+		// Enable all mechanics without restrictions
+		for (const side of this.sides) {
+			side.canMegaEvo = true;
+			side.canUltraBurst = true; 
+			side.canDynamax = true;
+			side.canZMove = true;
+			side.canTerastallize = true;
+		}
+		this.add('raw|<div class="broadcast-blue"><strong>Pure Hackmons No Nerfs</strong><br />Every move is legal, every ability is legal, and every Pokemon across all generations can be played at their peak!</div>');
+	},
+},
 	// S/V Singles
 	///////////////////////////////////////////////////////////////////
 
